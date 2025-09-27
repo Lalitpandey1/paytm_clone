@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paytm: Secure & Fast</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: {
+            md: "768px",
+            xl: "1200px",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @media (min-width: 900px) {
+      /* Display navigation links as a flex container */
+      .nav-links {
+        display: flex;
+      }
+      .download_div {
+        display: flex;
+      }
+    }
+
+    .dropdown-container::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-bottom: 8px solid white;
+      z-index: 10;
+    }
+
+    /* Radio : Travel */
+    .Tlabel::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      border: 2px solid #ccc;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      height: 15px;
+      width: 15px;
+      background-color: transparent;
+    }
+    .peer:checked + .Tlabel::before {
+      border-color: #007bff;
+    }
+    .Tlabel::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 4px;
+      height: 7px;
+      width: 7px;
+      opacity: 0;
+      transition: opacity 0.2s ease-in-out;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background-color: #007bff;
+    }
+    .peer:checked + .Tlabel::after {
+      opacity: 1;
+    }
+
+    /* Overlay for navbar hover */
+    .navbar-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.6); /* Blackish transparent */
+      z-index: 50; /* Above page content */
+      pointer-events: auto; /* Block clicks */
+      display: none; /* Hidden by default */
+    }
+
+    /* Show overlay on hover */
+    .navbar:hover + .navbar-overlay {
+      display: block;
+    }
+
+    .showDrop-Down {
+      display: none;
+    }
+
+    /* Ripple Effect for the Search Buttom :: Pending */
+  </style>
+  <body class="">
+    <!-- App -->
+    <div
+      class="app relative w-full min-h-screen"
+      style="font-family: Inter, sans-serif"
+    >
+      <!-- Navbar -->
+      <header
+        class="w-full bg-[#ffffff] shadow-[0_5px_20px_rgba(0,41,112,0.1)] sticky top-0 z-20 navbar"
+      >
+        <!-- NavBar Content Container -->
+        <div
+          class="mx-auto max-w-[1170px] px-[18px] py-[13px] flex flex-row items-center bg-yellow-400"
+        >
+          <!-- Hamburger (md:hidden)-->
+          <div class="w-[19px] h-[16px] bg-red-500 mr-[20px]">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="3" y1="12" x2="15" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </div>
+
+          <!-- Logo -->
+          <a class="bg-green-400">
+            <img
+              class="w-full max-w-[143px]"
+              src="	https://pwebassets.paytm.com/commonwebassets/paytmweb/header/images/logo_new.svg"
+              alt="Paytm_logo"
+            />
+          </a>
+
+          <!-- NavLink -->
+          <ul class="nav-links hidden text-[14px] w-[720px] font-semibold">
+            <li
+              class="relative group px-[12px] py-[10px] flex flex-row items-center xl:whitespace-nowrap flex-shrink"
+            >
+              Recharge & Bills
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4 6L8 10L12 6"
+                  stroke="black"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div
+                class="dropdown-container absolute opacity-0 scale-y-95 transform origin-top transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-y-100 pointer-events-none group-hover:pointer-events-auto top-[60px] -mt-2 left-1/2 -translate-x-1/2 w-[225px]"
+              >
+                <div
+                  class="bg-white rounded-md shadow-lg py-[20px] flex flex-col items-center justify-center"
+                >
+                  <a class="min-h-[45px]">Mobile Recharge</a>
+                  <a class="min-h-[45px]">Electricity bill</a>
+                  <a class="min-h-[45px]">DTH recharge</a>
+                  <a class="min-h-[45px]">Municipal bill</a>
+                  <a class="min-h-[45px]">Water bill</a>
+                  <a class="min-h-[45px]">Gas & Cylinder</a>
+                  <a class="min-h-[45px]">Loan EMI</a>
+                  <a class="min-h-[45px]">Insurance Premium</a>
+                  <a class="">Challan</a>
+                </div>
+              </div>
+            </li>
+
+            <li
+              class="relative group px-[12px] py-[10px] flex flex-row items-center xl:whitespace-nowrap flex-shrink"
+            >
+              Ticket Booking
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4 6L8 10L12 6"
+                  stroke="black"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div
+                class="dropdown-container absolute opacity-0 scale-y-95 transform origin-top transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-y-100 pointer-events-none group-hover:pointer-events-auto top-[60px] -mt-2 left-1/2 -translate-x-1/2 w-[225px]"
+              >
+                <div
+                  class="bg-white rounded-md shadow-lg pt-[20px] flex flex-col items-center justify-center"
+                >
+                  <a class="min-h-[45px]">Flight Tickets</a>
+                  <a class="min-h-[45px]">Train Tickets</a>
+                  <a class="min-h-[45px]">Bus Tickets</a>
+                </div>
+              </div>
+            </li>
+            <li
+              class="relative group px-[12px] py-[10px] flex flex-row items-center xl:whitespace-nowrap flex-shrink"
+            >
+              Payments & Services
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4 6L8 10L12 6"
+                  stroke="black"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div
+                class="dropdown-container absolute opacity-0 scale-y-95 transform origin-top transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-y-100 pointer-events-none group-hover:pointer-events-auto top-[60px] -mt-2 left-1/2 -translate-x-1/2 w-[225px]"
+              >
+                <div
+                  class="bg-white rounded-md shadow-lg pt-[20px] flex flex-col items-center justify-center"
+                >
+                  <a class="min-h-[45px]">Payments</a>
+                  <a class="min-h-[45px]">Loans & Credit cards</a>
+                  <a class="min-h-[45px]">Wealth</a>
+                </div>
+              </div>
+            </li>
+            <li
+              class="relative group px-[12px] py-[10px] flex flex-row items-center xl:whitespace-nowrap flex-shrink"
+            >
+              Paytm for Business
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4 6L8 10L12 6"
+                  stroke="black"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div
+                class="dropdown-container absolute opacity-0 scale-y-95 transform origin-top transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-y-100 pointer-events-none group-hover:pointer-events-auto top-[60px] -mt-2 left-1/2 -translate-x-1/2 w-[225px]"
+              >
+                <div
+                  class="bg-white rounded-md shadow-lg pt-[20px] flex flex-col items-center justify-center"
+                >
+                  <a class="min-h-[45px]">Online Payments</a>
+                  <a class="min-h-[45px]">Offline Payments</a>
+                  <a class="min-h-[45px]">Business Software</a>
+                  <a class="min-h-[45px]">Business Lending</a>
+                  <a class="min-h-[45px]">Insurance</a>
+                  <a class="min-h-[45px]">For Developers - API</a>
+                </div>
+              </div>
+            </li>
+            <li
+              class="relative group px-[12px] py-[10px] flex flex-row items-center xl:whitespace-nowrap flex-shrink"
+            >
+              Company
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4 6L8 10L12 6"
+                  stroke="black"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div
+                class="dropdown-container absolute opacity-0 scale-y-95 transform origin-top transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-y-100 pointer-events-none group-hover:pointer-events-auto top-[60px] -mt-2 left-1/2 -translate-x-1/2 w-[225px]"
+              >
+                <div
+                  class="bg-white rounded-md shadow-lg py-[20px] flex flex-col items-center justify-center"
+                >
+                  <a class="min-h-[45px]">About</a>
+                  <a class="min-h-[45px]">Investor Relations</a>
+                  <a class="min-h-[45px]">Sustainability</a>
+                  <a class="min-h-[45px]">Blog</a>
+                  <a class="min-h-[45px]">Latest News</a>
+                  <a class="min-h-[45px]">Contact Us</a>
+                  <a class="min-h-[45px]">Customer care</a>
+                  <a class="min-h-[45px]">Career</a>
+                  <a class="">CSR</a>
+                  <a class="">Terms & Conditions</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Remaining Div -->
+          <section class="flex-grow"></section>
+
+          <!-- Right Section -->
+          <div class="flex items-center">
+            <!-- Download App -->
+            <div
+              class="download_div hidden flex flex-col xl:flex-row items-center cursor-pointer xl:whitespace-nowrap flex-shrink px-[16px] mr-[6px] py-[8px]"
+            >
+              <img
+                class="w-[12px] mr-[5px]"
+                src="https://pwebassets.paytm.com/commonwebassets/paytmweb/header/images/downloadApp.svg"
+                alt="DownLoad Logo"
+              />
+
+              <p class="text-[14px] text-[#002970] font-semibold text-center">
+                Download App
+              </p>
+            </div>
+
+            <!-- Sign In -->
+            <div
+              class="flex flex-row items-center bg-[#002970] h-[36px] rounded-[18px] border-2 border-[#002970] f"
+            >
+              <img
+                class="md:mr-[10px] w-[32px] h-[32px] rounded-[18px]"
+                src="	https://pwebassets.paytm.com/commonwebassets/paytmweb/header/images/logoutImg.svg"
+                alt="SignIn Butoon"
+              />
+              <span
+                class="hidden md:flex text-[14px] text-white w-[57px] font-medium"
+                >Sign&nbsp;In</span
+              >
+            </div>
+          </div>
+
+          <!-- <div class="w-full h-5 bg-white"></div> -->
+        </div>
+      </header>
+
+      <!-- In later part pt should be decided by JS  -->
+
+      <!-- Main Content -->
+      <!-- Section 1 -->
+      <div class="main-content transition-all duration-300 overflow-hidden">
+        <div class="bg-[#f7f9fc]">
+          <section
+            class="mx-auto max-w-[1170px] py-[10px] md:py-[16px] px-[20px] md:px-0 flex flex-col lg:flex-row gap-[20px]"
+          >
+            <!-- Recharges -->
+            <div
+              class="p-[12px] w-[100%] lg:w-[50%] text-center bg-[#ffffff] rounded-[20px]"
+            >
+              <div class="p-[12px]">
+                <!-- title -->
+                <div
+                  class="w-full mb-[10px] text-[18px] font-semibold text-left"
+                >
+                  Recharges
+                </div>
+                <!-- Services -->
+                <div
+                  class="flex flex-row flex-nowrap overflow-hidden text-[12px] xl:text-[12px] flex-grow z-20"
+                >
+                  <a
+                    class="w-[25%] min-w-[55px] flex flex-col items-center bg-white mr-[10px] py-[25px]"
+                  >
+                    <div>
+                      <img
+                        src="https://assetscdn1.paytm.com/images/catalog/view_item/2988613/26703338778768661.png"
+                        alt="Mobile Recharge"
+                        class="w-[48px] mb-[16px]"
+                      />
+                      <span>Mobile<br />Recharge</span>
+                    </div>
+                  </a>
+                  <a
+                    class="w-[25%] min-w-[55px] flex flex-col items-center bg-red-400 mr-[10px] py-[25px]"
+                  >
+                    <div>
+                      <img
+                        src="https://assetscdn1.paytm.com/images/catalog/view_item/2988614/19614608007586469.png"
+                        alt="FASTag Recharge"
+                        class="w-[48px] mb-[16px]"
+                      />
+                      <span>FASTag<br />Recharge</span>
+                    </div>
+                  </a>
+                  <a
+                    class="w-[25%] min-w-[55px] flex flex-col items-center bg-green-400 mr-[10px] py-[25px]"
+                  >
+                    <div>
+                      <img
+                        src="https://assetscdn1.paytm.com/images/catalog/view_item/2988612/26703374140606265.png"
+                        alt="DTH Recharge"
+                        class="w-[48px] mb-[16px]"
+                      />
+                      <span>DTH<br />Recharge</span>
+                    </div>
+                  </a>
+                  <a
+                    class="w-[25%] min-w-[55px] flex flex-col items-center bg-purple-500 py-[25px]"
+                  >
+                    <div>
+                      <img
+                        src="https://assetscdn1.paytm.com/images/catalog/view_item/2988615/19614637083573629.png"
+                        alt="View All Products"
+                        class="w-[48px] mb-[16px]"
+                      />
+                      <span>View All<br />Products</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <!-- Bottom image -->
+              <a class="w-full lock mt-[20px] relative z-[10]"
+                ><img
+                  src="https://assetscdn1.paytm.com/images/catalog/view/1752666805814.png"
+                  alt="Recharge Bottom"
+              /></a>
+            </div>
+
+            <!-- Bill Payments -->
+            <div
+              class="p-[12px] w-[100%] lg:w-[50%] text-center bg-[#ffffff] rounded-[20px]"
+            >
+              <div class="p-[12px]">
+                <!-- title -->
+                <div
+                  class="w-full mb-[10px] text-[18px] font-semibold text-left"
+                >
+                  Bill Payments
+                </div>
+                <!-- Services -->
+                <div
+                  class="flex flex-row flex-nowrap overflow-hidden text-[12px] xl:text-[12px] flex-grow z-20"
+                >
+                  <a
+                    class="w-[25%] min-w-[55px] flex flex-col items-center bg-white mr-[10px] py-[25px]"
+                  >
+                    <div>
+                      <img
+                        src="https://assetscdn1.paytm.com/images/catalog/view_item/2988617/26703405458074894.png"
+                        alt="Mobile Recharge"
+                        class="w-[48px] mb-[16px]"
+                      />
+                      <p>Electricity<br />Bill</p>
+                    </div>
+                  </a>
+                  <a
+                    class="w-[25%] min-w-[55px] flex flex-col items-center bg-red-400 mr-[10px] py-[25px]"
+                  >
+                    <div>
+                      <img
+                        src="https://assetscdn1.paytm.com/images/catalog/view_item/2988616/19614670037666787.png"
+                        alt="FASTag Recharge"
+                        class="w-[48px] mb-[16px]"
+                      />
+                      <span
+                        >LIC /<br />
+                        Insurance</span
+                      >
+                    </div>
+                  </a>
+                  <a
+                    class="w-[25%] min-w-[55px] flex flex-col items-center bg-green-400 mr-[10px] py-[25px]"
+                  >
+                    <div>
+                      <img
+                        src="https://assetscdn1.paytm.com/images/catalog/view_item/3075896/19614703601071380.png"
+                        alt="DTH Recharge"
+                        class="w-[48px] mb-[16px]"
+                      />
+                      <span>Payment</span>
+                    </div>
+                  </a>
+                  <a
+                    class="w-[25%] min-w-[55px] flex flex-col items-center bg-purple-500 py-[25px]"
+                  >
+                    <div>
+                      <img
+                        src="https://assetscdn1.paytm.com/images/catalog/view_item/2988618/19614748975432861.png"
+                        alt="View All Products"
+                        class="w-[48px] mb-[16px]"
+                      />
+                      <span>View All<br />Products</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <!-- Bottom image -->
+              <a class="w-full lock mt-[20px] relative z-[10]"
+                ><img
+                  src="https://assetscdn1.paytm.com/images/catalog/view/1752666805814.png"
+                  alt="Recharge Bottom"
+              /></a>
+            </div>
+          </section>
+        </div>
+        <!-- Section 2 -->
+        <section
+          class="py-[10px] md:py-[16px] px-[20px] md:px-0 flex flex-nowrap justify-center overflow-hidden items-center bg-white"
+        >
+          <div class="mx-auto w-[1170px]">
+            <div class="my-[10px]">
+              <ul class="flex">
+                <img
+                  class="mr-[20px] w-[33%] rounded-xl w-[376px] shrink-0"
+                  src="https://assetscdn1.paytm.com/images/catalog/view_item/2988609/20668546951073032.png"
+                  alt="Ads Carousel"
+                />
+                <img
+                  class="mr-[20px] w-[33%] rounded-xl w-[376px] shrink-0"
+                  src="https://assetscdn1.paytm.com/images/catalog/view_item/3022660/20668615076908518.png"
+                  alt="Ads Carousel"
+                />
+                <img
+                  class="w-[33%] rounded-xl w-[376px] shrink-0"
+                  src="https://assetscdn1.paytm.com/images/catalog/view_item/3134667/20668676105948378.png"
+                  alt="Ads Carousel"
+                />
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="py-[10px] md:py-[16px] px-[20px] md:px-0 bg-[#e8f8fd]">
+          <div class="mx-auto max-w-[1170px]">
+            <div class="mt-[10px]">
+              <!-- Paytm travel -->
+              <div
+                class="flex flex-row justify-between items-center overflow-hidden"
+              >
+                <!-- Travel thumbnail -->
+                <nav
+                  class="flex flex-row flex-grow flex-shrink flex-nowrap justify-between lg:justify-start overflow-hidden w-[65%] lg:w-[25%] ml-[10px] text-[10.2px] xl:text-[12px] font-semibold"
+                >
+                  <a class="mr-[20px] flex-shrink-0">
+                    <div
+                      class="flex flex-col items-center justify-center pb-[11px] shrink-0"
+                    >
+                      <img
+                        src="https://assetscdn1.paytm.com/images/catalog/view_item/3082534/22720698601946286.png"
+                        alt="Flight Ticket thumbnail"
+                        class="mb-[2.5px] w-[33.7px] lg:w-[38px]"
+                      />
+                      <span>Flights</span>
+                    </div>
+                  </a>
+                  <a class="mr-[20px] flex-shrink-0">
+                    <div
+                      class="flex flex-col items-center justify-center pb-[11px] shrink-0"
+                    >
+                      <img
+                        src="	https://assetscdn1.paytm.com/images/catalog/view_item/3082535/22720714168453281.png"
+                        alt="Bus Ticket Booking"
+                        class="mb-[2.5px] w-[33.7px] lg:w-[38px]"
+                      />
+                      <span>Bus</span>
+                    </div>
+                  </a>
+                  <a class="mr-[20px] flex-shrink-0">
+                    <div
+                      class="flex flex-col items-center justify-center pb-[11px] shrink-0"
+                    >
+                      <img
+                        src="	https://assetscdn1.paytm.com/images/catalog/view_item/3082536/22720736039116955.png"
+                        alt="Train Ticket booking Thumbnail"
+                        class="mb-[2.5px] w-[33.7px] lg:w-[38px]"
+                      />
+                      <span>train</span>
+                    </div>
+                  </a>
+                  <a class="flex-shrink-0">
+                    <div
+                      class="flex flex-col items-center justify-center pb-[11px] shrink-0"
+                    >
+                      <img
+                        src="https://assetscdn1.paytm.com/images/catalog/view_item/3082539/15632405671511461.png"
+                        alt="International booking"
+                        class="mb-[2.5px] w-[33.7px] lg:w-[38px]"
+                      />
+                      <span>Intl. Flights</span>
+                    </div>
+                  </a>
+                </nav>
+                <!-- Paytm travel -->
+                <div class="shrink-0">
+                  <img
+                    class="w-[140px]"
+                    src="	https://paytmtravel-images-akamai.paytm.com/icons/Paytm_Travel_Logo.svg"
+                    alt="paytm travel logo thumbnail"
+                  />
+                </div>
+              </div>
+
+              <!-- Travel booking box -->
+              <div
+                class="mt-[8px] pt-[20px] pl-[20px] pb-[16px] flex flex-col border border-[1px] border-[#d3d3d3] rounded-lg"
+              >
+                <!-- Radio Option-->
+                <div
+                  class="mb-[12px] text-[14px] leading-[16px] font-medium flex"
+                >
+                  <span class="mr-[36px] shrink-0">
+                    <div>
+                      <input
+                        id="ow"
+                        type="radio"
+                        label="One Way"
+                        name="journeyType"
+                        value="oneWay"
+                        class="sr-only peer"
+                        checked
+                      />
+                      <label for="ow" class="pl-[24px] relative Tlabel"
+                        >One Way</label
+                      >
+                    </div>
+                  </span>
+                  <span class="shrink-0">
+                    <div>
+                      <input
+                        id="rt"
+                        type="radio"
+                        label="Round Trip"
+                        name="journeyType"
+                        value="rTrip"
+                        class="sr-only peer"
+                      />
+                      <label for="rt" class="pl-[24px] relative Tlabel"
+                        >Round Trip</label
+                      >
+                    </div>
+                  </span>
+                </div>
+
+                <!-- Travel Entry -->
+                <div
+                  class="flex flex-row pb-[12px] border-b-1 border-[#cacaca] overflow-hidden"
+                >
+                  <!-- From To enter -->
+                  <div
+                    class="flex flex-row items-center pr-[15px] border-r-1 border-[#cacaca]"
+                  >
+                    <!-- From -->
+                    <div class="flex flex-col w-[182px] shrink-0">
+                      <!-- placeholder -->
+                      <span class="text-[12px] text-[#0f0f0f8a] font-normal"
+                        >From</span
+                      >
+
+                      <!-- Entry -->
+                      <span class="py-[2px] text-[16px] font-semibold">
+                        <span class="mr-[4px]">Delhi</span>
+                        <span>(DEL)</span>
+                      </span>
+                    </div>
+
+                    <img
+                      class="w-[24px] h-[24px] ml-[4px] mr-[8px] mb-[2px]"
+                      src="https://pwebassets.paytm.com/frontendcommonweb/static/e5e744ba..png"
+                      alt="FromTo"
+                    />
+
+                    <!-- To -->
+                    <div class="flex flex-col w-[182px] shrink-0">
+                      <!-- PlaceHolder -->
+                      <span class="text-[12px] text-[#0f0f0f8a] font-normal"
+                        >To</span
+                      >
+                      <!-- Entry -->
+                      <span class="py-[2px] text-[16px] font-semibold">
+                        <span class="mr-[4px]">Mumbai</span>
+                        <span>(BOM)</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Depart&Return -->
+                  <div
+                    class="pl-[16px] flex flex-row pr-[10px] border-r-1 border-[#cacaca]"
+                  >
+                    <!-- Depart -->
+                    <div
+                      class="flex flex-col border-r-1 border-[#cacaca] w-[131.5px] flex-shrink-0"
+                    >
+                      <span class="text-[12px] text-[#0f0f0f8a] font-normal"
+                        >Depart</span
+                      >
+                      <span class="py-[3px] text-[16px] font-semibold pr-[16px]"
+                        >Sat, 27 Sep 25</span
+                      >
+                    </div>
+
+                    <!-- Return -->
+                    <div class="ml-[16px] w-[151px] flex flex-col shrink-0">
+                      <div class="text-[12px] text-[#0f0f0f8a] font-normal">
+                        <span>Return</span>
+                      </div>
+                      <div class="flex flex-row text-[16px] font-semibold">
+                        <span class="text-[#00baf2]">Choose Date</span>
+                        <img
+                          src="	https://pwebassets.paytm.com/frontendcommonweb/static/a4c0f857..svg"
+                          alt="cancel-Date"
+                          class="w-[24px] h-[24px] ml-[4px]"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Passenger&Class -->
+                  <div class="pl-[16px] pr-[15px] shrink-0">
+                    <!-- Container -->
+                    <div>
+                      <span class="text-[12px] text-[#0f0f0f8a] font-normal"
+                        >Passenger & Class</span
+                      >
+                      <div class="pt-[3px] flex flex-row">
+                        <span class="py-[3px] text-[16px] font-semibold"
+                          >1 Traveller, Economy</span
+                        >
+                        <i class=""
+                          ><svg
+                            class="h-5 w-5 inline-block transform"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M19 9l-7 7-7-7"
+                            />
+                          </svg>
+                        </i>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Search Button -->
+                  <div class="pr-[20px]">
+                    <button
+                      id="rippleButton"
+                      class="px-[12px] w-[154px] h-[52px] bg-[#00baf2] rounded-[8px] text-[16px] font-bold text-[#fff] flex items-center justify-center"
+                    >
+                      Search Flights
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Special Fares : Discount  -->
+                <div
+                  class="pt-[10px] flex flex-row items-center w-full overflow-hidden whitespace-nowrap"
+                >
+                  <!-- Special Fares -->
+                  <div class="flex flex-col w-[170px] shrink-0">
+                    <div
+                      class="text-[14px] text-[#0f0f0f8a] leading-[16px] font-medium pr-[40px]"
+                    >
+                      Special Fares (optional)
+                    </div>
+                    <div class="flex flex-row items-center py-[5px]">
+                      <img
+                        src="https://pwebassets.paytm.com/frontendcommonweb/static/a6fdca89..png"
+                        alt="Extra Savings"
+                        class="w-[14px] h-[14px]"
+                      />
+                      <span
+                        class="text-[#27ae60] text-[12px] font-semibold leading-[16px] ml-[5px]"
+                        >Extra Savings</span
+                      >
+                    </div>
+                  </div>
+                  <!-- Armed Forces -->
+                  <div
+                    class="py-[7px] px-[12px] border border-[0.67px] border-[#0f0f0f21] rounded-[8px] mr-[8px]"
+                  >
+                    <div class="text-[12px] leading-[16px] font-semibold">
+                      Armed Forces
+                    </div>
+                    <div
+                      class="text-[10px] text-[#0f0f0f8a] font-semibold leading-[16px]"
+                    >
+                      Up to ₹600 off
+                    </div>
+                  </div>
+                  <!-- Student -->
+                  <div
+                    class="py-[7px] px-[12px] border border-[0.67px] border-[#0f0f0f21] rounded-[8px] mr-[8px]"
+                  >
+                    <div class="text-[12px] leading-[16px] font-semibold">
+                      Student
+                    </div>
+                    <div
+                      class="text-[10px] text-[#0f0f0f8a] font-semibold leading-[16px]"
+                    >
+                      Extra Baggage
+                    </div>
+                  </div>
+                  <!-- Senior Citizen -->
+                  <div
+                    class="py-[7px] px-[12px] border border-[0.67px] border-[#0f0f0f21] rounded-[8px] mr-[8px]"
+                  >
+                    <div class="text-[12px] leading-[16px] font-semibold">
+                      Senior Citizen
+                    </div>
+                    <div
+                      class="text-[10px] text-[#0f0f0f8a] font-semibold leading-[16px]"
+                    >
+                      Up to ₹600 off
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="py-[10px] md:py-[16px] px-[20px] md:px-0 bg-[#f7f9fc]">
+          <div
+            class="max-w-[1170px] mx-auto bg-center bg-no-repeat bg-[url('https://assetscdn1.paytm.com/images/catalog/view/1752666927695.png')] rounded-[20px]"
+            style="background-color: #fff"
+          >
+            <div class="flex flex-col lg:flex-row">
+              <div
+                class="w-full lg:w-[48%] mr-[3%] pb-[20px] pt-[40px] lg:pt-[20px] pl-[35px] lg:pl-[100px] pr-[35px] lg:pr-[0px] flex flex-col"
+              >
+                <img
+                  class="pb-[12px] max-w-[150px]"
+                  src="https://assetscdn1.paytm.com/images/catalog/view/308774/1617696247991.png"
+                  alt="Feature one Title Image"
+                />
+                <!-- Title -->
+                <div
+                  class="lg:mb-[18px] mb-[8px] text-[20px] md:text-[40px] font-semibold"
+                >
+                  Everything you need to start your
+                  <span class="text-[#00baf2]">investment journey</span>
+                </div>
+
+                <!-- Description -->
+                <div
+                  class="mb-[20px] md:mb-[32px] text-[12px] md:text-[18px] text-left font-medium leading-[140%]"
+                >
+                  Whether you're a beginner or pro, Paytm Money helps you invest
+                  smarter and achieve financial independence. Get access to
+                  expert opinion, mutual fund SIP, F&O trading, and much more -
+                  all in one app.
+                </div>
+
+                <!-- Learn More Button -->
+                <div class="">
+                  <a class="pointer-cursor">
+                    <span
+                      class="text-[12px] md:text-[16px] text-white font-semibold leading border-1-[#002970] bg-[#002970] px-[20px] rounded-[35px] py-[8px]"
+                    >
+                      Learn More →
+                    </span>
+                  </a>
+                </div>
+
+                <!-- Regulatory Remarks -->
+                <div
+                  class="mt-[24px] text-[8px] lg:text-[12px] text-[#707070] font-medium leading-[150%]"
+                >
+                  Investments in the securities market are subject to market
+                  risks, read all the related documents carefully before
+                  investing. For complete Terms & Conditions and Disclaimers
+                  visit:
+                  <a class="text-[#00b8f5] cursor-pointer"
+                    >https://www.paytmmoney.com/stocks/policies/terms</a
+                  >
+                </div>
+              </div>
+
+              <!-- Image -->
+              <div class="w-full lg:w-[50%]">
+                <img
+                  src="https://assetscdn1.paytm.com/images/catalog/view/1752737003196.png"
+                  alt="Feature Img"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="py-[10px] md:py-[16px] px-[20px] md:px-0 bg-[#f7f9fc]">
+          <!-- Content Container -->
+          <div class="mx-auto max-w-[1170px]">
+            <a
+              class="flex justify-between items-center p-[12px] lg:p-[20px] bg-gradient-to-b from-[#0085FE] to-[#00C6F0] rounded-[35px] font-semibold text-[18px]"
+            >
+              <img
+                class="w-[30px] lg:w-[46px] shrink-0 mr-[10px] lg:mr-[20px]"
+                src="	https://assetscdn1.paytm.com/images/catalog/view_item/2832559/1725599834382.png"
+                alt="paytmLogo"
+              />
+              <!-- Title -->
+              <div
+                class="mr-[15px] text-[12px] md:text-[18px] text-white font-semibold flex-grow flex-shrink"
+              >
+                24x7 Trusted customer support to assist and help you
+              </div>
+              <!-- Learn More -->
+              <div
+                class="px-[10px] text-[10px] md:text-[14px] lg:px-[19px] py-[4px] lg:py-[8px] border-1 border-[white] rounded-[35px] text-white"
+              >
+                Learn More →
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Section 6 -->
+        <section class="py-[10px] md:py-[16px] px-[20px] md:px-0 bg-[#f7f9fc]">
+          <!-- Width Control -->
+          <div class="mx-auto max-w-[1170px]">
+            <!-- Layout Control -->
+            <div class="flex flex-col lg:flex-row gap-[20px]">
+              <!-- FlexBox 1 -->
+              <div
+                class="bg-[#fff] w-full lg:w-[48%] rounded-[20px] flex flex-col bg-center bg-no-repeat bg-[url(https://assetscdn1.paytm.com/images/catalog/view_item/1725638720587.png)]"
+                style="background-color: #ccc"
+              >
+                <!-- Container -->
+                <div
+                  class="pl-[35px] pt-[35px] pr-[35px] lg:pl-[40px] lg:pr-[20px] lg:pt-[60px]"
+                >
+                  <!-- logo -->
+                  <img
+                    class="w-[140px] overflow-clip"
+                    src="https://assetscdn1.paytm.com/images/catalog/view_item/2988623/27220898816562102.png"
+                    alt="logo"
+                  />
+
+                  <!-- Title Container -->
+                  <div
+                    class="py-[9px] text-[20px] md:text-[40px] font-semibold leading"
+                  >
+                    One destination for
+                    <span class="text-[#00baf2] block">Credit Cards</span>
+                  </div>
+
+                  <!-- Description Container -->
+                  <div
+                    class="py-[9px] text-[12px] md:text-[18px] font-medium leading-[140%]"
+                  >
+                    Paytm HDFC, SBI Card & Axis Bank Credit Card with assured
+                    Cashback and incredible offers.
+                  </div>
+
+                  <!-- Button and Image Container -->
+                  <div class="py-[10px] flex flex-col lg:flex-row">
+                    <!-- Button -->
+                    <a
+                      class="w-fit mr-[10px] mb-[10px] lg:mb-[0px] py-[8px] lg:py-[6px] px-[20px] lg:px-[12px] bg-[#002970] lg:bg-white border border-1-[#002970] rounded-[35px] text-white lg:text-[#002970] text-[12px] font-semibold whitespace-nowrap pointer-cursor"
+                      >Apply Now →</a
+                    >
+                    <img
+                      class="w-[219px]"
+                      src="	https://assetscdn1.paytm.com/images/catalog/view_item/1741675100265.png"
+                      alt="Banking-Partner"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <img
+                    class="my-[20px]"
+                    src="https://assetscdn1.paytm.com/images/catalog/view_item/2988623/27221716933469500.png"
+                    alt="brand"
+                  />
+                </div>
+              </div>
+
+              <!-- FlexBox 2 -->
+              <div
+                class="bg-[#fff] w-full lg:w-[48%] rounded-[20px] flex flex-col bg-center bg-gradient-to-b from-[#D3F5FF] to-[#FFFFFF]"
+                style="background-color: #ccc"
+              >
+                <!-- Container -->
+                <div
+                  class="pl-[35px] pt-[35px] pr-[35px] lg:pl-[40px] lg:pr-[20px] lg:pt-[60px]"
+                >
+                  <!-- logo -->
+                  <img
+                    class="w-[140px] overflow-clip"
+                    src="	https://assetscdn1.paytm.com/images/catalog/view_item/2834804/1725623952233.png"
+                    alt="logo"
+                  />
+
+                  <!-- Title Container -->
+                  <div
+                    class="py-[9px] text-[20px] md:text-[40px] font-semibold leading"
+                  >
+                    Insurance ka
+                    <span class="text-[#00baf2] block">Super Market</span>
+                  </div>
+
+                  <!-- Description Container -->
+                  <div
+                    class="py-[9px] text-[12px] md:text-[18px] leading-[140%]"
+                    style="font-weight: 500"
+                  >
+                    A Smart, Simple & Transparent Platform to Explore & Purchase
+                    Insurance.
+                  </div>
+
+                  <!-- Button and Image Container -->
+                  <div
+                    class="py-[10px] lg:flex-row text-white lg:text-[#002970] text-[12px]"
+                  >
+                    <!-- Button -->
+                    <a
+                      class="w-fit mb-[10px] bg-[#002970] lg:bg-white lg:mb-0 py-[8px] lg:py-[6px] px-[20px] lg:px-[12px] border border-1-[#002970] rounded-[35px] font-semibold whitespace-nowrap pointer-cursor"
+                      >Get It Now →</a
+                    >
+                  </div>
+                </div>
+                <div>
+                  <img
+                    class="my-[20px]"
+                    src="https://assetscdn1.paytm.com/images/catalog/view_item/2988624/27217428616091880.png"
+                    alt="brand"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 7 -->
+        <section class="py-[10px] md:py-[16px] px-[20px] md:px-0 bg-[#f7f9fc]">
+          <!-- Width Control -->
+          <div class="mx-auto max-w-[1170px]">
+            <!-- Parent Container -->
+            <div
+              class="flex flex-col lg:flex-row gap-[20px] bg-[#fff] rounded-[20px]"
+            >
+              <!-- Content Div -->
+              <div
+                class="flex flex-col w-full lg:w-[50%] text-left justify-center mr-[3%] pt-[40px] pr-[35px] pb-[20px] pl-[35px] lg:pt-[20px] lg:pr-[0px] lg:pb-[20px] lg:pl-[100px]"
+              >
+                <!-- img -->
+                <img
+                  class="w-[150px] pb-[12px]"
+                  src="https://assetscdn1.paytm.com/images/catalog/view/342367/1725447383123.png"
+                  alt="brandLogo"
+                />
+
+                <!-- title container -->
+                <div
+                  class="mb-[8px] lg:mb-[18px] text-[20px] md:text-[41px] font-semibold text-left"
+                >
+                  Pay anyone directly from your
+                  <span class="text-[#00baf2]">bank account</span>
+                </div>
+
+                <!-- Description container -->
+                <div
+                  class="text-[12px] text-[18px] font-medium leading-[140%] mb-[20px] lg:mb-[32px]"
+                >
+                  Pay anyone, everywhere. Make contactless & secure payments
+                  in-stores or online using Paytm UPI or Directly from your Bank
+                  Account. Plus, send & receive money from anyone.
+                </div>
+
+                <!-- App Store -->
+                <div class="flex items-start overflow-hidden">
+                  <a class="shrink-0 mr-[10px]">
+                    <img
+                      class="max-h-[45px]"
+                      src="	https://assetscdn1.paytm.com/images/catalog/view_item/2834703/1725432129171.png"
+                      alt="App Store"
+                    />
+                  </a>
+                  <a class="shrink-0">
+                    <img
+                      class="max-h-[45px]"
+                      src="https://assetscdn1.paytm.com/images/catalog/view_item/2834704/1725432148873.png"
+                      alt="PlayStore"
+                    />
+                  </a>
+                </div>
+              </div>
+
+              <!-- Img container -->
+              <div class="w-full lg:w-[50%]">
+                <img
+                  src="https://assetscdn1.paytm.com/images/catalog/view/1752741641420.png"
+                  alt="brand"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- section 8 -->
+        <section class="py-[10px] md:py-[16px] px-[20px] md:px-0 bg-[#f7f9fc]">
+          <!-- Width Control -->
+          <div class="mx-auto max-w-[1170px]">
+            <!-- Parent Container -->
+            <div
+              class="flex flex-col lg:flex-row gap-[20px] bg-[#fff] rounded-[20px]"
+            >
+              <!-- Content Div -->
+              <div
+                class="flex flex-col w-full lg:w-[50%] text-left justify-center mr-[3%] pt-[40px] pr-[35px] pb-[20px] pl-[35px] lg:pt-[20px] lg:pr-[0px] lg:pb-[20px] lg:pl-[100px]"
+              >
+                <!-- img -->
+                <img
+                  class="w-[150px] pb-[12px]"
+                  src="https://assetscdn1.paytm.com/images/catalog/view/342367/1725447383123.png"
+                  alt="brandLogo"
+                />
+
+                <!-- title container -->
+                <div
+                  class="mb-[8px] lg:mb-[18px] text-[20px] md:text-[41px] font-semibold text-left"
+                >
+                  Accept payments
+                  <span class="text-[#00baf2] md:block">bank account</span>
+                </div>
+
+                <!-- Description container -->
+                <div
+                  class="text-[12px] text-[18px] font-medium leading-[140%] mb-[20px] lg:mb-[32px]"
+                >
+                  Millions of small & big businesses use Paytm to accept
+                  payments anywhere any time with a wide range of solutions for
+                  all kind of merchants
+                </div>
+
+                <!-- App Store -->
+                <div class="">
+                  <a class="pointer-cursor">
+                    <span
+                      class="text-[12px] md:text-[16px] text-white font-semibold leading border-1-[#002970] bg-[#002970] px-[20px] rounded-[35px] py-[8px]"
+                    >
+                      Learn More →
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Img container -->
+              <div class="w-full lg:w-[50%]">
+                <img
+                  src="	https://assetscdn1.paytm.com/images/catalog/view/1752735625336.png"
+                  alt="brand"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer  -->
+        <footer class="bg-[#fff]">
+          <!-- Width control -->
+          <div
+            class="mx-auto max-w-[1170px] border-b-[1px] border-[#ccc] px-[20px] md:px-0"
+          >
+            <!-- Footer 1 -->
+            <div class="py-[40px] flex flex-col">
+              <!-- 1st Item -->
+              <div
+                class="flex flex-col md:flex-row w-full py-[1px] space-y-1 md:space-y-0 gap-[12px] pointer-cursor text-[14px] text-[#707070] font-bold"
+              >
+                <div
+                  class="flex flex-row-reverse md:flex-row w-full md:gap-[12px] md:w-auto justify-between md:justify-start"
+                >
+                  <img
+                    class="DropImage footerMenus dot transition-transform duration-200 ease-in-out cursor-pointer"
+                    src=" https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/plus.svg"
+                    alt="plus"
+                  />
+                  <div class="">Investor Relations</div>
+                </div>
+                <div class="border-b-[1px] flex-grow-1 border-[#ccc]"></div>
+              </div>
+              <!-- DropDown Container -->
+              <div
+                id="dropMenu"
+                class="opacity-100 origin-top scale-y-100 transform transition-all duration-300 ease-in-out w-full overflow-hidden flex flex-col md:flex-row items-start ml-0 md:ml-[26px] mt-[10px] text-[12px] text-[#707070] font-medium"
+              >
+                <a
+                  class="w-full md:w-[180px] mr-[10px] pb-[16px] md:pb-[35px] md:h-[14px] cursor-pointer"
+                  >Home</a
+                >
+                <a
+                  class="w-full md:w-[180px] mr-[10px] pb-[16px] md:pb-[35px] md:h-[14px] cursor-pointer"
+                  >Financials</a
+                >
+                <a
+                  class="w-full md:w-[180px] mr-[10px] pb-[16px] md:pb-[35px] md:h-[14px] cursor-pointer"
+                  >Filling & Press Releases</a
+                >
+                <a
+                  class="w-full md:w-[180px] mr-[10px] pb-[16px] md:pb-[35px] md:h-[14px] cursor-pointer"
+                  >News and Events</a
+                >
+                <a
+                  class="w-full md:w-[180px] mr-[10px] pb-[16px] md:pb-[35px] md:h-[14px] cursor-pointer"
+                  >Corporate Governance</a
+                >
+                <a
+                  class="w-full md:w-[180px] mr-[10px] pb-[16px] md:pb-[35px] md:h-[14px] cursor-pointer"
+                  >Resources</a
+                >
+              </div>
+
+              <!-- 2nd -->
+              <a
+                class="flex w-full Hline flex-row py-[15px] gap-[12px] pointer-cursor relative text-[14px] text-[#707070] font-bold"
+              >
+                <img
+                  class="dot transition-transform duration-200 ease-in-out cursor-pointer"
+                  src="	https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/plus.svg"
+                  alt="plus"
+                />
+                <div>More about Paytm</div>
+                <div class="border-b-[1px] flex-grow-1 border-[#ccc]"></div>
+              </a>
+              <!-- 3rd -->
+              <a
+                class="flex w-full Hline flex-row py-[15px] gap-[12px] pointer-cursor relative text-[14px] text-[#707070] font-bold"
+              >
+                <img
+                  class="dot transition-transform duration-200 ease-in-out cursor-pointer"
+                  src="	https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/plus.svg"
+                  alt="plus"
+                />
+                <div>Company</div>
+                <div class="border-b-[1px] flex-grow-1 border-[#ccc]"></div>
+              </a>
+
+              <!-- Breaking -->
+              <a
+                class="flex w-full Hline flex-row py-[15px] gap-[12px] pointer-cursor relative text-[14px] text-[#707070] font-bold"
+              >
+                <div>Career</div>
+                <div class="border-b-[0.6px] flex-grow-1 border-[#ccc]"></div>
+              </a>
+
+              <!-- 4th -->
+              <a
+                class="flex w-full Hline flex-row py-[15px] gap-[12px] pointer-cursor relative text-[14px] text-[#707070] font-bold"
+              >
+                <img
+                  class="dot transition-transform duration-200 ease-in-out cursor-pointer"
+                  src="	https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/plus.svg"
+                  alt="plus"
+                />
+                <div>Recharge & pay bills</div>
+                <div class="border-b-[1px] flex-grow-1 border-[#ccc]"></div>
+              </a>
+
+              <!-- 5th -->
+              <a
+                class="flex w-full Hline flex-row py-[15px] gap-[12px] pointer-cursor relative text-[14px] text-[#707070] font-bold"
+              >
+                <img
+                  class="dot transition-transform duration-200 ease-in-out cursor-pointer"
+                  src="	https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/plus.svg"
+                  alt="plus"
+                />
+                <div>Pay Loan EMI, Insurance Premiums & Education Fee</div>
+                <div class="border-b-[1px] flex-grow-1 border-[#ccc]"></div>
+              </a>
+
+              <!-- 6th -->
+              <a
+                class="flex w-full Hline flex-row py-[15px] gap-[12px] pointer-cursor relative text-[14px] text-[#707070] font-bold"
+              >
+                <img
+                  class="dot transition-transform duration-200 ease-in-out cursor-pointer"
+                  src="	https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/plus.svg"
+                  alt="plus"
+                />
+                <div>Book Travel & Entertainment</div>
+                <div class="border-b-[1px] flex-grow-1 border-[#ccc]"></div>
+              </a>
+
+              <!-- 7th -->
+              <a
+                class="flex w-full Hline flex-row py-[15px] gap-[12px] pointer-cursor relative text-[14px] text-[#707070] font-bold"
+              >
+                <img
+                  class="dot transition-transform duration-200 ease-in-out cursor-pointer"
+                  src="	https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/plus.svg"
+                  alt="plus"
+                />
+                <div>Investments & Miscellaneous</div>
+                <div class="border-b-[1px] flex-grow-1 border-[#ccc]"></div>
+              </a>
+
+              <!-- 8th -->
+              <a
+                class="flex w-full Hline flex-row py-[15px] gap-[12px] pointer-cursor relative text-[14px] text-[#707070] font-bold"
+              >
+                <img
+                  class="dot transition-transform duration-200 ease-in-out cursor-pointer"
+                  src="	https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/plus.svg"
+                  alt="plus"
+                />
+                <div>Loans and Credit Cards</div>
+                <div class="border-b-[1px] flex-grow-1 border-[#ccc]"></div>
+              </a>
+
+              <!-- 9th -->
+              <a
+                class="flex w-full Hline flex-row py-[15px] gap-[12px] pointer-cursor relative text-[14px] text-[#707070] font-bold"
+              >
+                <img
+                  class="dot transition-transform duration-200 ease-in-out cursor-pointer"
+                  src="	https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/plus.svg"
+                  alt="plus"
+                />
+                <div>Financial Tools & Calculators</div>
+                <div class="border-b-[1px] flex-grow-1 border-[#ccc]"></div>
+              </a>
+
+              <!-- 10th -->
+
+              <!-- 11th -->
+            </div>
+          </div>
+        </footer>
+        <!-- <a class="flex w-full mx-auto max-w-[1170px]">
+          <div class="border-b-[1px] border-[#ccc] flex-grow-1 "></div>
+        </a> -->
+
+        <!-- CopyRight and Social Media -->
+        <div
+          class="mx-auto max-w-[1170px] py-[20px] md:py-[40px] mb-[40px] md:mb-0 bg-[#fff]"
+        >
+          <!-- Content Wrapper -->
+          <div class="w-full flex flex-row justify-between">
+            <div class="text-[14px] text-[#707070] font-medium">
+              © 2025 Paytm
+            </div>
+            <div
+              class="text-[14px] text-[#707070] font-medium flex flex-row items-center"
+            >
+              Follow Us
+              <a class="ml-[15px]">
+                <img
+                  class="h-[25px]"
+                  src="https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/social/facebook.svg"
+                  alt="facebook"
+                />
+              </a>
+              <a class="ml-[15px]">
+                <img
+                  class="h-[25px]"
+                  src="https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/social/twitter.svg"
+                  alt="Twitter"
+                />
+              </a>
+              <a class="ml-[15px]">
+                <img
+                  class="h-[25px]"
+                  src="https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/social/youtube.svg"
+                  alt="Youtube"
+                />
+              </a>
+              <a class="ml-[15px]">
+                <img
+                  class="h-[25px]"
+                  src="	https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/social/linkedin.svg"
+                  alt="LinkedIn"
+                />
+              </a>
+              <a class="ml-[15px]">
+                <img
+                  class="h-[25px]"
+                  src="https://pwebassets.paytm.com/commonwebassets/paytmweb/footer/images/social/instagram.svg"
+                  alt="Instagram"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Stripes -->
+        <div class="w-full block">
+          <div class="bg-[#00baf2] h-[14px]"></div>
+          <div class="bg-[#002970] h-[14px]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const navbar = document.querySelector(".navbar");
+        const overlay = document.querySelector(".navbar-overlay");
+
+        if (navbar && overlay) {
+          navbar.addEventListener("mouseenter", () => {
+            overlay.style.display = "block";
+            navbar.style.zIndex = "51"; // Keeps navbar above overlay
+          });
+
+          navbar.addEventListener("mouseleave", () => {
+            overlay.style.display = "none";
+            navbar.style.zIndex = ""; // Reset z-index
+          });
+        }
+      });
+
+      // Footer + Image
+      const dots = document.querySelectorAll(".dot");
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          dot.classList.toggle("rotate-[45deg]");
+        });
+      });
+
+      // FooterDropDown Animation
+      //   + Image
+      const DropImage = document.querySelectorAll(".DropImage");
+      const dropMenu = document.getElementById("dropMenu");
+
+      DropImage.forEach((img) => {
+        img.addEventListener("click", () => {
+          dropMenu.classList.toggle("showDrop-Down");
+        });
+      });
+
+      //   DropDown Menu
+      // DropImage.forEach((Menu) => {
+      //   Menu.addEventListener("click", () => {
+      //     console.log("Image clicked");
+      //   });
+      // });
+    </script>
+  </body>
+  <!-- Overlay -->
+  <div
+    class="navbar-overlay"
+    style="
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 50;
+      pointer-events: auto;
+      display: none;
+    "
+  ></div>
+</html>
